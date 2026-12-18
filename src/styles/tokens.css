@@ -1,0 +1,63 @@
+:root {
+  /* Core Palette Tokens — Midnight Celestial Watercolour (Default) */
+  --color-deep-space: #0E1326;
+  --color-midnight-indigo: #172240;
+  --color-twilight-blue: #2B3D63;
+  --color-tavern-wood: #49382F;
+  --color-parchment: #EFE7D6;
+  --color-delicate-blue: #B8D4E8;
+  --color-starlight-yellow: #F0DE8A;
+  --color-cosmic-lavender: #9B86CF;
+  --color-silver-mist: #E5E9F2;
+  --color-soft-blush: #D8A7B8;
+
+  /* Semantic Surface & Text Tokens (overridden dynamically by active theme) */
+  --bg-canvas: #0C1224;
+  --bg-surface: #15203C;
+  --bg-surface-elevated: #1F2E52;
+  --bg-input: #10182F;
+  --bg-tavern: #49382F;
+  --bg-parchment: #F1EAD9;
+
+  --text-primary: #E8ECF5;
+  --text-secondary: #C2D9EB;
+  --text-muted: #8FA5CA;
+  --text-on-parchment: #2A201A;
+  --text-on-accent: #0C1224;
+
+  --accent-primary: #DFC98A;
+  --accent-arcane: #9B86CF;
+  --accent-blush: #D4A5B5;
+
+  --border-subtle: rgba(184, 212, 232, 0.17);
+  --border-brass: rgba(205, 189, 140, 0.30);
+  --glow-candle: rgba(223, 201, 138, 0.10);
+
+  /* Unified Dynamic Theme Tokens */
+  --surface-card: var(--bg-surface);
+  --surface-elevated: var(--bg-surface-elevated);
+  --surface-tint: color-mix(in srgb, var(--bg-surface-elevated) 84%, var(--accent-arcane) 16%);
+  --surface-accent-soft: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+  --surface-arcane-soft: color-mix(in srgb, var(--accent-arcane) 16%, transparent);
+  --surface-blush-soft: color-mix(in srgb, var(--accent-blush) 16%, transparent);
+  --shadow-card: 0 14px 36px -14px rgba(3, 6, 18, 0.65), inset 0 1px 0 rgba(226, 234, 248, 0.08);
+  --glow-accent: color-mix(in srgb, var(--accent-primary) 26%, transparent);
+  --glow-arcane: color-mix(in srgb, var(--accent-arcane) 28%, transparent);
+  --chart-fill: color-mix(in srgb, var(--accent-arcane) 34%, transparent);
+  --chart-fill-2: color-mix(in srgb, var(--accent-primary) 24%, transparent);
+  --chart-stroke: var(--accent-primary);
+  --chart-grid: var(--border-subtle);
+
+  /* Watercolour Pigment Washes (selective decorative use) */
+  --wash-lavender: rgba(155, 134, 207, 0.16);
+  --wash-pink: rgba(216, 167, 184, 0.13);
+  --wash-powder: rgba(184, 212, 232, 0.14);
+  --wash-gold: rgba(240, 222, 138, 0.08);
+
+  /* Typography Stacks */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-journal: 'EB Garamond', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-scale: 1;
+}

@@ -1,0 +1,326 @@
+/* Subtle atmospheric & cold-pressed watercolour paper grain */
+.oraculum-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+.watercolor-paper {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='wc'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.58' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23wc)' opacity='0.038'/%3E%3C/svg%3E");
+}
+
+.parchment-grain {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(120, 88, 52, 0.06), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(73, 56, 47, 0.08), transparent 65%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Layered Celestial Library Surface — replaces generic flat boxes */
+.library-card {
+  background-image:
+    radial-gradient(ellipse 90% 65% at 96% 0%, var(--wash-powder), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 4% 100%, var(--wash-lavender), transparent 65%);
+  box-shadow: var(--shadow-card);
+}
+
+.library-card-elevated {
+  background-image:
+    radial-gradient(ellipse 85% 75% at 15% 10%, var(--wash-lavender), transparent 64%),
+    radial-gradient(ellipse 75% 70% at 90% 85%, var(--wash-powder), transparent 68%);
+  box-shadow: var(--shadow-card);
+}
+
+.ornamental-frame {
+  position: relative;
+}
+
+.ornamental-frame::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--border-brass) 45%, transparent);
+}
+
+.celestial-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--accent-primary);
+  opacity: 0.72;
+}
+
+.celestial-divider::before,
+.celestial-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-brass), transparent);
+}
+
+/* Selective painterly watercolour pigment washes */
+.watercolor-wash-hero {
+  background:
+    radial-gradient(ellipse 68% 85% at 12% 18%, var(--wash-lavender), transparent 66%),
+    radial-gradient(ellipse 60% 78% at 88% 20%, var(--wash-powder), transparent 65%),
+    radial-gradient(ellipse 52% 65% at 62% 90%, var(--wash-pink), transparent 68%),
+    linear-gradient(155deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%);
+}
+
+.watercolor-wash-treasury {
+  background:
+    radial-gradient(ellipse 65% 80% at 85% 15%, var(--wash-powder), transparent 64%),
+    radial-gradient(ellipse 55% 75% at 18% 85%, var(--wash-lavender), transparent 62%),
+    radial-gradient(ellipse 40% 50% at 50% 45%, var(--wash-gold), transparent 70%),
+    linear-gradient(155deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%);
+}
+
+.watercolor-wash-card {
+  background:
+    radial-gradient(circle at 88% 14%, var(--wash-lavender), transparent 56%),
+    radial-gradient(circle at 12% 88%, var(--wash-pink), transparent 58%),
+    var(--bg-surface);
+}
+
+/* Delicate pinpoint stardust (1px–1.5px fine specks, never chunky glitter) */
+.stardust-overlay {
+  position: relative;
+}
+
+.stardust-overlay::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, var(--accent-primary) 0, transparent 100%),
+    radial-gradient(1.2px 1.2px at 29% 74%, var(--text-secondary) 0, transparent 100%),
+    radial-gradient(1px 1px at 44% 16%, var(--accent-arcane) 0, transparent 100%),
+    radial-gradient(1.3px 1.3px at 67% 31%, var(--accent-primary) 0, transparent 100%),
+    radial-gradient(1px 1px at 79% 68%, var(--accent-blush) 0, transparent 100%),
+    radial-gradient(1.2px 1.2px at 91% 19%, var(--text-secondary) 0, transparent 100%),
+    radial-gradient(1px 1px at 56% 84%, var(--accent-primary) 0, transparent 100%);
+  opacity: 0.42;
+}
+
+/* Legible text scrim over illustrated hero banners */
+.art-banner-scrim {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--bg-canvas) 92%, transparent) 0%,
+    color-mix(in srgb, var(--bg-canvas) 76%, transparent) 48%,
+    color-mix(in srgb, var(--bg-canvas) 38%, transparent) 100%
+  );
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes candlePulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.88;
+  }
+}
+
+@keyframes signSway {
+  0%, 100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+
+@keyframes gentleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 4.8s ease-in-out infinite;
+}
+
+.animate-candle {
+  animation: candlePulse 5.4s ease-in-out infinite;
+}
+
+.animate-sign-sway {
+  transform-origin: top center;
+  animation: signSway 7s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float {
+  animation: gentleFloat 4.6s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: gentleFadeIn 0.35s ease-out both;
+}
+
+/* Enchanted Black Cat Companion animations */
+@keyframes catEyeBlink {
+  0%, 46%, 50%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  48%, 94% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes catTailSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes catEarTwitch {
+  0%, 84%, 92%, 100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes catSparkleBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translateY(8px);
+  }
+  30% {
+    opacity: 0.95;
+    transform: scale(1.06) translateY(-2px);
+  }
+  100% {
+    opacity: 0.28;
+    transform: scale(1.18) translateY(-8px);
+  }
+}
+
+@keyframes catArrive {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cat-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: catEyeBlink 5.6s ease-in-out infinite;
+}
+
+.cat-tail-sway {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: catTailSway 3.4s ease-in-out infinite;
+}
+
+.cat-ear-twitch {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: catEarTwitch 6.8s ease-in-out infinite;
+}
+
+.cat-sparkle-burst {
+  animation: catSparkleBurst 1.6s ease-out forwards;
+}
+
+.cat-arrive {
+  animation: catArrive 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Reduced motion support (OS preference OR in-app toggle) */
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-candle,
+  .animate-sign-sway,
+  .animate-float,
+  .animate-fade-in,
+  .cat-eye-blink,
+  .cat-tail-sway,
+  .cat-ear-twitch,
+  .cat-sparkle-burst,
+  .cat-arrive {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduced-motion='true'] .animate-twinkle,
+html[data-reduced-motion='true'] .animate-candle,
+html[data-reduced-motion='true'] .animate-sign-sway,
+html[data-reduced-motion='true'] .animate-float,
+html[data-reduced-motion='true'] .animate-fade-in,
+html[data-reduced-motion='true'] .cat-eye-blink,
+html[data-reduced-motion='true'] .cat-tail-sway,
+html[data-reduced-motion='true'] .cat-ear-twitch,
+html[data-reduced-motion='true'] .cat-sparkle-burst,
+html[data-reduced-motion='true'] .cat-arrive {
+  animation: none !important;
+}
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Refined scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-brass);
+}
