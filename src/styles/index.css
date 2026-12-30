@@ -3,6 +3,7 @@
 @import "./textures.css";
 @import "./scriptorium.css";
 @import "./athenaeum.css";
+@import "./companion.css";
 
 @layer base {
   html {

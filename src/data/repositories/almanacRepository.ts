@@ -1,6 +1,7 @@
 import { db } from '../db';
 import { createId, nowIso } from '../seed';
 import { guildRepository } from './guildRepository';
+import { broadcastCelebration } from '../companionBridge';
 import type { CalendarEvent, HabitItem, TaskItem } from '../../types/models';
 
 export const almanacRepository = {
@@ -88,6 +89,7 @@ export const almanacRepository = {
         dedupeKey: `task:${updated.id}`,
       });
       xpAwarded = res.awarded;
+      broadcastCelebration('task-completed', updated.title);
     }
     return { task: updated, xpAwarded };
   },
@@ -131,6 +133,7 @@ export const almanacRepository = {
         dedupeKey: `habit:${existing.id}:${dateKey}`,
       });
       xpAwarded = res.awarded;
+      broadcastCelebration('task-completed', existing.title);
     }
     return { completed: !has, xpAwarded };
   },

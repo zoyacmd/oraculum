@@ -24,6 +24,7 @@ import {
 } from '../../config/realms';
 import { useApp } from '../../context/AppContext';
 import { useStudyTimer } from '../../context/StudyTimerContext';
+import { broadcastRealmState } from '../../data/companionBridge';
 import { AvatarEmblem, StarfieldBackdrop } from '../celestial/CelestialArt';
 import { EnchantedCatCompanion } from '../companion/EnchantedCatCompanion';
 import { GlobalSearchModal, NotificationsModal, QuickAddModal } from './GlobalModals';
@@ -46,13 +47,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const activeRealm = getRealmByRoute(location.pathname);
   const isSettings = location.pathname.startsWith('/settings');
 
-  // Persist last visited realm route
+  // Persist last visited realm route & sync active realm + quiet-work mode with companion window
   useEffect(() => {
     if (!settings) return;
     if (activeRealm && settings.lastVisitedRoute !== activeRealm.route) {
       void updateSettings({ lastVisitedRoute: activeRealm.route });
     }
-  }, [activeRealm, settings, updateSettings]);
+    if (activeRealm) {
+      broadcastRealmState(
+        activeRealm.id,
+        timerRunning || activeRealm.id === 'scriptorium'
+      );
+    }
+  }, [activeRealm, settings, timerRunning, updateSettings]);
 
   // Close open overlays on route change
   useEffect(() => {

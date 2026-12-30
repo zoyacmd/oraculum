@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Bell,
+  Cat,
   Clock,
   Download,
   Lock,
@@ -28,6 +29,7 @@ import {
 import { hydrationRepository } from '../data/repositories/hydrationRepository';
 import { treasuryRepository } from '../data/repositories/treasuryRepository';
 import { AVATAR_OPTIONS, AvatarEmblem } from '../components/celestial/CelestialArt';
+import { CompanionSettingsSection } from '../components/companion/CompanionSettingsSection';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
@@ -44,11 +46,12 @@ import type {
   WeightUnit,
 } from '../types/models';
 
-type SettingsTab = 'profile' | 'appearance' | 'schedule' | 'units' | 'notifications' | 'privacy';
+type SettingsTab = 'profile' | 'appearance' | 'companion' | 'schedule' | 'units' | 'notifications' | 'privacy';
 
 const TABS: TabItem<SettingsTab>[] = [
   { id: 'profile', label: 'Profile', icon: <User className="h-3.5 w-3.5" /> },
   { id: 'appearance', label: 'Appearance', icon: <Palette className="h-3.5 w-3.5" /> },
+  { id: 'companion', label: 'Companion', icon: <Cat className="h-3.5 w-3.5" /> },
   { id: 'schedule', label: 'Schedule', icon: <Clock className="h-3.5 w-3.5" /> },
   { id: 'units', label: 'Units', icon: <Ruler className="h-3.5 w-3.5" /> },
   { id: 'notifications', label: 'Notifications', icon: <Bell className="h-3.5 w-3.5" /> },
@@ -148,6 +151,17 @@ export function SettingsPage() {
           }}
           onReplayOpening={() => navigate('/welcome')}
           onReplayOnboarding={() => navigate('/onboarding')}
+        />
+      )}
+
+      {activeTab === 'companion' && (
+        <CompanionSettingsSection
+          settings={settings}
+          onSave={async (patch) => {
+            await updateSettings(patch);
+          }}
+          onOpenNotificationsTab={() => handleTabChange('notifications')}
+          showToast={showToast}
         />
       )}
 

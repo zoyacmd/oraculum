@@ -1,6 +1,7 @@
 import { db } from '../db';
 import { createId, nowIso } from '../seed';
 import { guildRepository } from './guildRepository';
+import { broadcastCelebration } from '../companionBridge';
 import type {
   ActivityLog,
   BodyMeasurement,
@@ -616,6 +617,7 @@ export const sanctuaryRepository = {
       dedupeKey: `workout:${record.id}`,
     });
     await guildRepository.unlockAchievement('first-workout');
+    broadcastCelebration('workout-completed', record.planName);
     return { session: record, xpAwarded: res.awarded };
   },
 

@@ -1,0 +1,93 @@
+{
+  "version": 3,
+  "character": {
+    "name": "ORACULUM Companion",
+    "hoodAlwaysUp": true,
+    "canvasWidth": 480,
+    "canvasHeight": 300,
+    "targetCatHeightPx": 192,
+    "bottomBaselinePx": 284
+  },
+  "sequences": {
+    "idle_hd": {
+      "id": "idle_hd",
+      "label": "Idle (HD Canonical Seated)",
+      "frames": [
+        "/companion/idle_hd/frame_00.png",
+        "/companion/idle_hd/frame_01.png",
+        "/companion/idle_hd/frame_02.png",
+        "/companion/idle_hd/frame_03.png",
+        "/companion/idle_hd/frame_04.png",
+        "/companion/idle_hd/frame_05.png",
+        "/companion/idle_hd/frame_06.png",
+        "/companion/idle_hd/frame_07.png",
+        "/companion/idle_hd/frame_08.png"
+      ],
+      "frameCount": 9,
+      "frameDurationMs": 260,
+      "loop": true,
+      "priority": 10,
+      "canvasWidth": 480,
+      "canvasHeight": 300,
+      "scaleFactor": 0.549
+    },
+    "walk_hd": {
+      "id": "walk_hd",
+      "label": "Walk Cycle (HD 4-Legged)",
+      "frames": [
+        "/companion/walk_hd/frame_00.png",
+        "/companion/walk_hd/frame_01.png",
+        "/companion/walk_hd/frame_02.png",
+        "/companion/walk_hd/frame_03.png",
+        "/companion/walk_hd/frame_04.png",
+        "/companion/walk_hd/frame_05.png",
+        "/companion/walk_hd/frame_06.png",
+        "/companion/walk_hd/frame_07.png",
+        "/companion/walk_hd/frame_08.png",
+        "/companion/walk_hd/frame_09.png",
+        "/companion/walk_hd/frame_10.png",
+        "/companion/walk_hd/frame_11.png"
+      ],
+      "frameCount": 12,
+      "frameDurationMs": 85,
+      "loop": true,
+      "priority": 30,
+      "canvasWidth": 480,
+      "canvasHeight": 300,
+      "scaleFactor": 0.711
+    },
+    "sheet_hd": {
+      "id": "sheet_hd",
+      "label": "Curated HD Expressions & Play Poses",
+      "frames": [
+        "/companion/sheet_hd/frame_00.png",
+        "/companion/sheet_hd/frame_01.png",
+        "/companion/sheet_hd/frame_02.png",
+        "/companion/sheet_hd/frame_03.png",
+        "/companion/sheet_hd/frame_04.png",
+        "/companion/sheet_hd/frame_05.png",
+        "/companion/sheet_hd/frame_06.png",
+        "/companion/sheet_hd/frame_07.png",
+        "/companion/sheet_hd/frame_08.png"
+      ],
+      "roles": [
+        "stretch",
+        "notice",
+        "pet",
+        "cuddle",
+        "purr",
+        "play_watch",
+        "play_wiggle",
+        "play_jump",
+        "catch_star"
+      ],
+      "frameCount": 9,
+      "frameDurationMs": 220,
+      "loop": false,
+      "priority": 55,
+      "canvasWidth": 480,
+      "canvasHeight": 300,
+      "scaleFactor": 1.5
+    }
+  }
+}

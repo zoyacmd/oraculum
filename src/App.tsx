@@ -16,6 +16,7 @@ import { AcademyPage } from './pages/AcademyPage';
 import { AthenaeumPage } from './pages/AthenaeumPage';
 import { TreasuryPage } from './pages/TreasuryPage';
 import { GuildPage } from './pages/GuildPage';
+import { CompanionWindowPage } from './pages/CompanionWindowPage';
 
 class AppErrorBoundary extends React.Component<
   { children: React.ReactNode },
@@ -108,6 +109,7 @@ function AppRoutes() {
       <Route path="/" element={<RootRedirect />} />
       <Route path="/welcome" element={<OpeningScreen />} />
       <Route path="/onboarding" element={<OnboardingPage />} />
+      <Route path="/companion" element={<CompanionWindowPage />} />
 
       <Route element={<AppShellLayout />}>
         <Route path="/observatory" element={<ObservatoryPage />} />

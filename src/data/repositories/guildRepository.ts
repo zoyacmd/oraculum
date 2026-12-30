@@ -9,6 +9,7 @@ import {
   type SideQuestTemplate,
 } from '../oraculumMath';
 import { profileRepository } from './profileRepository';
+import { broadcastCelebration } from '../companionBridge';
 import type {
   AchievementItem,
   MasteryPath,
@@ -272,6 +273,10 @@ export const guildRepository = {
       xpToNextLevel,
     });
 
+    if (leveledUp) {
+      broadcastCelebration('level-up', `Level ${level}!`);
+    }
+
     return { awarded: true, leveledUp, profile: updatedProfile };
   },
 
@@ -287,6 +292,7 @@ export const guildRepository = {
       updatedAt: ts,
     };
     await db.achievements.put(updated);
+    broadcastCelebration('achievement-unlocked', updated.title);
     if (ach.xpBonus > 0) {
       await this.awardXp({
         amount: ach.xpBonus,

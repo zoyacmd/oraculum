@@ -170,6 +170,56 @@ export interface AuthorCollection {
   titles: string[];
 }
 
+export type CompanionDefaultPosition = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
+export type CompanionIdleMode = 'sitting' | 'curled' | 'realm';
+export type CompanionDoubleClickAction = 'open-oraculum' | 'toggle-star' | 'none';
+export type CompanionIdleFrequency = 'calm' | 'balanced' | 'lively';
+export type CompanionMovementIntensity = 'gentle' | 'normal' | 'energetic';
+export type CompanionAnimationIntensity = 'subtle' | 'normal' | 'lively';
+export type CompanionSleepBehaviour = 'auto' | 'stay-awake' | 'extra-sleepy';
+
+export interface CompanionSoundSettings {
+  masterVolume: number; // 0..1
+  sfxVolume: number; // 0..1
+  purrVolume: number; // 0..1
+  notificationVolume: number; // 0..1
+  celebrationVolume?: number; // 0..1
+  muted: boolean;
+  muteWhileWorking: boolean;
+}
+
+export interface CompanionDesktopSettings {
+  rememberPosition: boolean;
+  rememberSize: boolean;
+  startWithWindows: boolean;
+  startMinimised: boolean;
+  preferredMonitorId?: number;
+}
+
+export interface CompanionPreferences {
+  visible: boolean;
+  sizeScale: number; // 0.75..1.4 (1.0 ≈ 4 cm physical height)
+  defaultPosition?: CompanionDefaultPosition;
+  defaultIdleMode: CompanionIdleMode;
+  cursorTracking: boolean;
+  followCursorMovement?: boolean;
+  pettingEnabled: boolean;
+  boopEnabled?: boolean;
+  playEnabled: boolean;
+  starChasingEnabled: boolean;
+  idleAnimationsEnabled: boolean;
+  realmActivitiesEnabled: boolean;
+  alwaysOnTop: boolean;
+  allowWandering: boolean;
+  idleFrequency?: CompanionIdleFrequency;
+  movementIntensity?: CompanionMovementIntensity;
+  animationIntensity?: CompanionAnimationIntensity;
+  sleepBehaviour?: CompanionSleepBehaviour;
+  doubleClickAction: CompanionDoubleClickAction;
+  sound: CompanionSoundSettings;
+  desktop: CompanionDesktopSettings;
+}
+
 export interface UserSettings extends BaseEntity {
   activeThemeId: string;
   reducedMotion: boolean;
@@ -187,6 +237,7 @@ export interface UserSettings extends BaseEntity {
   dailyIntentionsByDate?: Record<string, DailyIntentionItem[]>;
   authorCollections?: AuthorCollection[];
   journalMonthsByBook?: Record<string, string[]>;
+  companion?: CompanionPreferences;
   timezone?: string;
   lastBackupAt?: string;
   autoBackupEnabled?: boolean;

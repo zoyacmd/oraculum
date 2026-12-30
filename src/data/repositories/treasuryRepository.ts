@@ -1,5 +1,6 @@
 import { db } from '../db';
 import { createId, nowIso } from '../seed';
+import { broadcastCelebration } from '../companionBridge';
 import {
   DEFAULT_EXPENSE_CATEGORIES,
   DEFAULT_INCOME_CATEGORIES,
@@ -345,6 +346,12 @@ export const treasuryRepository = {
       await db.savingsContributions.put(record);
       await this.syncGoalBalances();
     });
+    if (record.goalId && record.goalId !== 'general') {
+      const updatedGoal = await db.savingsGoals.get(record.goalId);
+      if (updatedGoal && updatedGoal.targetAmount > 0 && updatedGoal.currentAmount >= updatedGoal.targetAmount) {
+        broadcastCelebration('savings-goal-completed', updatedGoal.title);
+      }
+    }
     return record;
   },
 

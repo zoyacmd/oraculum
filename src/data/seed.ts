@@ -1,7 +1,46 @@
 import { db } from './db';
 import { DEFAULT_AUTHOR_COLLECTIONS } from './authorCollectionsSeed';
 import { BUILT_IN_THEMES } from './themes';
-import type { AppNotification, UserProfile, UserSettings } from '../types/models';
+import type { AppNotification, CompanionPreferences, UserProfile, UserSettings } from '../types/models';
+
+export function buildDefaultCompanionPreferences(): CompanionPreferences {
+  return {
+    visible: true,
+    sizeScale: 1,
+    defaultPosition: 'bottom-right',
+    defaultIdleMode: 'sitting',
+    cursorTracking: false,
+    followCursorMovement: false,
+    pettingEnabled: true,
+    boopEnabled: true,
+    playEnabled: true,
+    starChasingEnabled: true,
+    idleAnimationsEnabled: true,
+    realmActivitiesEnabled: true,
+    alwaysOnTop: true,
+    allowWandering: false,
+    idleFrequency: 'calm',
+    movementIntensity: 'normal',
+    animationIntensity: 'normal',
+    sleepBehaviour: 'auto',
+    doubleClickAction: 'open-oraculum',
+    sound: {
+      masterVolume: 0.4,
+      sfxVolume: 0.65,
+      purrVolume: 0.6,
+      notificationVolume: 0.55,
+      celebrationVolume: 0.65,
+      muted: false,
+      muteWhileWorking: true,
+    },
+    desktop: {
+      rememberPosition: true,
+      rememberSize: true,
+      startWithWindows: false,
+      startMinimised: false,
+    },
+  };
+}
 
 export function nowIso(): string {
   return new Date().toISOString();
@@ -124,6 +163,7 @@ export function buildDefaultSettings(): UserSettings {
     customReadingShelves: [],
     dailyIntentionsByDate: {},
     authorCollections: DEFAULT_AUTHOR_COLLECTIONS,
+    companion: buildDefaultCompanionPreferences(),
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local',
     autoBackupEnabled: false,
     lastVisitedRoute: '/observatory',
